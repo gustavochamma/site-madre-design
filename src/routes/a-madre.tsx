@@ -10,7 +10,7 @@ import { SiteImage } from "@/components/site/SiteImage";
 export const Route = createFileRoute("/a-madre")({
   head: () => seo({
     path: "/a-madre",
-    title: "A MADRE: fábrica de madeira maciça em Ananindeua | MADRE",
+    title: "Fábrica de móveis de madeira em Ananindeua | MADRE",
     description: "Fábrica com mais de 4 mil m² em Ananindeua, madeira certificada FSC e Legal Source, seca em estufa. Conheça a MADRE.",
     breadcrumb: "A MADRE",
   }),

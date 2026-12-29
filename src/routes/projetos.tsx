@@ -8,14 +8,14 @@ import { SiteImage } from "@/components/site/SiteImage";
 export const Route = createFileRoute("/projetos")({
   head: () => seo({
     path: "/projetos",
-    title: "Mesas, decks e projetos em madeira maciça | MADRE",
+    title: "Móveis de madeira sob medida: projetos da MADRE",
     description: "Mesas de jantar de borda orgânica, mesas de centro, decks, escadas e mobiliário urbano em madeira maciça, feitos sob medida no Pará.",
     breadcrumb: "Projetos",
   }),
   component: Projetos,
 });
 
-const projects = [
+const projects: [string, string, string, string][] = [
   ["porto-futuro.jpg", "Bancadas e vitrines no Porto Futuro II", "MOBILIÁRIO URBANO", "Porto Futuro II"],
   ["pergolado-orla.jpg", "Pergolado e bancos em orla", "MOBILIÁRIO URBANO", "Living Clean"],
   ["jogo-de-mesas.jpg", "Mesas redondas em área aberta", "MOBILIÁRIO URBANO", "Jogo de mesas"],
@@ -34,7 +34,7 @@ function Projetos() {
   return <><Header /><main>
     <InternalPageTop label="PROJETOS">Feitos <i>pela MADRE</i></InternalPageTop>
     <section className="pad projects-grid">
-      {projects.map(([image, alt, category, name]) => <Link key={image} to="/contato" className="tile project-tile">
+      {projects.map(([image, alt, category, name]) => <Link key={image} to={image.startsWith("mesa-") || image === "jogo-de-mesas.jpg" ? "/mesas" : "/contato"} className="tile project-tile">
         <div className="duo"><SiteImage src={`/images/${image}`} alt={alt} /></div>
         <span className="project-category">{category}</span>
         <span className="serif project-name">{name}</span>

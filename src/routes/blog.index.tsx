@@ -25,7 +25,7 @@ function BlogPage() {
       <section className="pad blog-feature">
         <Link to="/blog/por-que-a-madeira-muda-de-cor" className="tile blog-feature-link">
           <div className="duo blog-feature-photo"><SiteImage src="/images/madeira-serrada.jpg" alt="Pilhas de madeira serrada" /></div>
-          <div className="blog-feature-copy"><span className="article-category">MADEIRA · [DATA]</span><h2 className="serif">Por que a madeira muda de cor e de veio de uma peça para outra</h2><span className="article-read">LER ARTIGO</span></div>
+          <div className="blog-feature-copy"><span className="article-category">MADEIRA</span><h2 className="serif">Por que a madeira muda de cor e de veio de uma peça para outra</h2><span className="article-read">LER ARTIGO</span></div>
         </Link>
       </section>
       <ArticleCards articles={blogArticles} />

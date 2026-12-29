@@ -11,7 +11,7 @@ import { useState, type FormEvent } from "react";
 export const Route = createFileRoute("/contato")({
   head: () => seo({
     path: "/contato",
-    title: "Orçamento de portas e mesas sob medida | MADRE",
+    title: "Orçamento de portas e móveis sob medida em Belém | MADRE",
     description: "Peça seu orçamento pelo WhatsApp +55 91 92004-6503 ou pelo formulário. Atendemos Belém, Ananindeua, Castanhal e Salinópolis.",
     breadcrumb: "Contato",
     jsonLd: [faqJsonLd],
@@ -24,7 +24,7 @@ const questions = [
   ["As peças têm garantia?", "Todas as peças vão acompanhadas de certificado de garantia e manual de conservação."],
   ["O valor do orçamento pode mudar?", "Os valores são cotados com madeira seca em estufa e podem ser ajustados após a confirmação das medidas."],
   ["O que preciso conferir antes da entrega?", "Verifique se o produto passa por elevadores e portas da sua residência. O custo de içamento não está incluso."],
-  ["Qual é o prazo de entrega?", "[PRAZO MÉDIO DE PRODUÇÃO E ENTREGA]"],
+  ["Qual é o prazo de entrega?", "O prazo padrão é de 90 dias."],
 ];
 
 const ENDPOINT = "https://n8n-od7h.srv2032518.hstgr.cloud/webhook/madre-orcamento";

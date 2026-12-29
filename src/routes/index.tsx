@@ -7,8 +7,8 @@ import { ClientsStrip } from "@/components/site/ClientsStrip";
 export const Route = createFileRoute("/")({
   head: () => seo({
     path: "/",
-    title: "Portas e mesas de madeira maciça em Belém | MADRE",
-    description: "Fábrica de portas e mesas sob medida em madeira maciça da Amazônia, em Ananindeua. Atendemos Belém, Ananindeua, Castanhal e Salinópolis.",
+    title: "Fábrica de móveis e portas de madeira em Belém | MADRE",
+    description: "Portas, mesas e móveis de madeira sob medida, direto da fábrica em Ananindeua. Atendemos Belém, Ananindeua, Castanhal e Salinópolis.",
   }),
   component: Index,
 });
@@ -17,11 +17,11 @@ const eyebrow = { fontSize: 12, letterSpacing: 3, color: "#6B6B6B" };
 const h2 = { fontSize: "clamp(30px,3.2vw,46px)", lineHeight: 1.04 };
 const cobre = { color: "#C04F35" };
 
-const cards = [
-  ["/images/porta-giro-escura.jpg", "Porta de giro em madeira escura", "PORTAS", "01"],
-  ["/images/mesa-borda-organica.jpg", "Mesa de jantar de borda orgânica", "MESAS", "02"],
-  ["/images/deck-jatoba.jpg", "Deck de jatobá em área externa", "ÁREA EXTERNA", "03"],
-  ["/images/banco-corporativo.jpg", "Banco corporativo de madeira com jardim central", "CORPORATIVO", "04"],
+const cards: [string, string, string, string, string][] = [
+  ["/images/porta-giro-escura.jpg", "Porta de giro em madeira escura", "PORTAS", "01", "/portas"],
+  ["/images/mesa-borda-organica.jpg", "Mesa de jantar de borda orgânica", "MESAS", "02", "/mesas"],
+  ["/images/deck-jatoba.jpg", "Deck de jatobá em área externa", "ÁREA EXTERNA", "03", "/projetos"],
+  ["/images/banco-corporativo.jpg", "Banco corporativo de madeira com jardim central", "CORPORATIVO", "04", "/projetos"],
 ];
 const servicos = ["Portas", "Móveis e ambientes", "Mobiliário urbano", "Projetos empresariais"];
 const numeros = [["4 mil m²", "DE ÁREA CONSTRUÍDA"], ["6,7 mil m²", "DE ÁREA TOTAL"], ["20 mil m³", "DE MADEIRA"]];
@@ -56,8 +56,8 @@ function Index() {
       </section>
 
       <section className="pad" style={{ paddingBottom: 112, display: "flex", flexWrap: "wrap", gap: 16 }}>
-        {cards.map(([src, alt, nome, n]) => (
-          <Link key={n} to="/projetos" className="tile" style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 14 }}>
+        {cards.map(([src, alt, nome, n, destino]) => (
+          <Link key={n} to={destino} className="tile" style={{ flex: "1 1 260px", display: "flex", flexDirection: "column", gap: 14 }}>
             <div className="duo"><img src={src} alt={alt} style={{ width: "100%", height: 460, objectFit: "cover" }} /></div>
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13, letterSpacing: 2 }}>
               <span>{nome}</span><span style={{ color: "#6B6B6B" }}>{n}</span>
@@ -70,6 +70,7 @@ function Index() {
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={eyebrow}>O QUE FAZEMOS</div>
           <h2 className="serif" style={{ ...h2, maxWidth: 900 }}>Sob medida, <i style={cobre}>encaixando no seu projeto</i></h2>
+          <p style={{ color: "#555555", maxWidth: 640 }}>Somos uma fábrica de móveis e portas de madeira em Ananindeua, na Região Metropolitana de Belém. Fazemos portas, mesas, cadeiras, armários e marcenaria de projeto, em madeira maciça e em MDF.</p>
         </div>
         <div>
           {servicos.map((s, i) => (
