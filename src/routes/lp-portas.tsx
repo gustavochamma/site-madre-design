@@ -8,15 +8,6 @@ const wa = (text: string) => `${WA}?text=${encodeURIComponent(text)}`;
 const GERAL = wa("Olá! Quero um orçamento de portas de madeira maciça sob medida.");
 
 type Pos = "hero" | "gallery" | "faq" | "final" | "header";
-declare global {
-  interface Window {
-    dataLayer?: Record<string, unknown>[];
-  }
-}
-function track(cta_position: Pos) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "whatsapp_click", cta_position, category: "portas" });
-}
 
 function WaLink({
   pos,
@@ -35,7 +26,7 @@ function WaLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={() => track(pos)}
+      data-cta={pos}
     >
       {children}
     </a>

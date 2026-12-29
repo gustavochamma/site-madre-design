@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { seo } from "@/lib/seo";
+import { registrar } from "@/lib/medicao";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { InternalPageTop } from "@/components/site/InternalPageTop";
@@ -64,6 +65,7 @@ function ContactPage() {
       if (!response.ok) throw new Error(String(response.status));
       form.reset();
       setStatus("sent");
+      registrar("pedido_enviado");
     } catch {
       setStatus("error");
     }
@@ -74,7 +76,7 @@ function ContactPage() {
     <main>
       <InternalPageTop label="CONTATO">Vamos falar do <i>seu projeto</i></InternalPageTop>
       <section className="pad contact-layout">
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" data-hj-suppress data-cs-mask onSubmit={handleSubmit}>
           <div style={honeypot} aria-hidden="true"><label htmlFor="website">Site</label><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
           <div className="contact-field"><label htmlFor="name">Nome</label><input id="name" name="name" type="text" autoComplete="name" required /></div>
           <div className="contact-field"><label htmlFor="contact">WhatsApp ou e-mail</label><input id="contact" name="contact" type="text" required /></div>

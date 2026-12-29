@@ -469,3 +469,17 @@ a.btn.light:hover { color: #e08a72; border-bottom-color: #e08a72; }
 .lp-final p { color: #e6e6e6; }
 .lp-footer .pad { padding-top: 40px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--color-terciario); }
 .lp-footer .pad span:first-child { color: #f9f9f9; letter-spacing: 2px; }
+
+.cookies { position: fixed; left: 24px; right: 24px; bottom: 24px; z-index: 60; max-width: 460px; padding: 24px; background: var(--color-branco); border: 1px solid var(--color-borda); color: var(--color-corrido); font-size: 15px; line-height: 1.5; }
+.cookies a { text-decoration: underline; }
+.cookies fieldset { border: 0; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; }
+.cookies label { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.cookies input { width: 18px; height: 18px; accent-color: var(--color-cobre); }
+.cookies-acoes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; margin-top: 12px; }
+.cookies-acoes button, .cookies-rever { min-height: 44px; padding: 0; background: transparent; border: 0; color: var(--color-preto); font-size: 12px; letter-spacing: 2px; cursor: pointer; text-decoration: underline; text-underline-offset: 6px; }
+.cookies-acoes button:hover, .cookies-rever:hover { color: var(--color-cobre-escuro); }
+.cookies button:focus-visible, .cookies a:focus-visible, .cookies-rever:focus-visible { outline: 2px solid var(--color-cobre-escuro); outline-offset: 4px; }
+.privacidade { max-width: 860px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 40px; }
+.privacidade h2 { font-size: 28px; margin-bottom: 10px; }
+.privacidade p { color: var(--color-corrido); margin-top: 8px; }
+.privacidade .cookies-rever { align-self: flex-start; }
