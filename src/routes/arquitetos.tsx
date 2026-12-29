@@ -4,6 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { SiteImage } from "@/components/site/SiteImage";
 import { liberarGuia } from "@/components/guia/GuiaGate";
 import { GUIA_PDF } from "@/lib/guia-madeiras";
+import { registrar } from "@/lib/medicao";
 import { seo } from "@/lib/seo";
 
 const ENDPOINT = "https://n8n-od7h.srv2032518.hstgr.cloud/webhook/madre-arquitetos";
@@ -50,6 +51,7 @@ function Arquitetos() {
       if (!response.ok) throw new Error(String(response.status));
       liberarGuia();
       setStatus("sent");
+      registrar("cadastro_arquiteto");
     } catch {
       setStatus("error");
     }
@@ -79,7 +81,7 @@ function Arquitetos() {
               <a href={GUIA_PDF} download className="arq-send">BAIXAR CADERNO PDF</a>
             </div>
           ) : (
-            <form id="guia" className="arq-form" onSubmit={handleSubmit}>
+            <form data-hj-suppress data-cs-mask id="guia" className="arq-form" onSubmit={handleSubmit}>
               <div className="arq-form-label">RECEBA O GUIA</div>
               <div className="arq-honeypot" aria-hidden="true"><label htmlFor="website">Site</label><input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" /></div>
               <label className="arq-field">Nome<input name="name" type="text" autoComplete="name" required /></label>

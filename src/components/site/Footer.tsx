@@ -54,6 +54,7 @@ export function Footer() {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "8px 24px", borderTop: "1px solid #4A4A4A", paddingTop: 24, fontSize: 13, color: "#9A9A9A" }}>
           <span>© 2026 MADRE Indústria e Comércio Ltda.</span>
+          <Link to="/privacidade">Privacidade</Link>
           <span>AMAZON | FURNITURE | LUXURY</span>
         </div>
       </div>

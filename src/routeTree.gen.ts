@@ -15,6 +15,7 @@ import { Route as ArquitetosRouteImport } from './routes/arquitetos'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as LpPortasRouteImport } from './routes/lp-portas'
 import { Route as PortasRouteImport } from './routes/portas'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProjetosRouteImport } from './routes/projetos'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogPorQueAMadeiraMudaDeCorRouteImport } from './routes/blog.por-que-a-madeira-muda-de-cor'
@@ -50,6 +51,11 @@ const LpPortasRoute = LpPortasRouteImport.update({
 const PortasRoute = PortasRouteImport.update({
   id: '/portas',
   path: '/portas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjetosRoute = ProjetosRouteImport.update({
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
   '/portas': typeof PortasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
@@ -105,6 +112,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
   '/portas': typeof PortasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
@@ -120,6 +128,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
   '/portas': typeof PortasRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/lp-portas'
     | '/portas'
+    | '/privacidade'
     | '/projetos'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
@@ -150,6 +160,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/lp-portas'
     | '/portas'
+    | '/privacidade'
     | '/projetos'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
@@ -164,6 +175,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/lp-portas'
     | '/portas'
+    | '/privacidade'
     | '/projetos'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
@@ -179,6 +191,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   LpPortasRoute: typeof LpPortasRoute
   PortasRoute: typeof PortasRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   ProjetosRoute: typeof ProjetosRoute
   BlogPorQueAMadeiraMudaDeCorRoute: typeof BlogPorQueAMadeiraMudaDeCorRoute
   GuiaMadeirasSlugRoute: typeof GuiaMadeirasSlugRoute
@@ -229,6 +242,13 @@ declare module '@tanstack/react-router' {
       path: '/portas'
       fullPath: '/portas'
       preLoaderRoute: typeof PortasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projetos': {
@@ -283,6 +303,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   LpPortasRoute: LpPortasRoute,
   PortasRoute: PortasRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   ProjetosRoute: ProjetosRoute,
   BlogPorQueAMadeiraMudaDeCorRoute: BlogPorQueAMadeiraMudaDeCorRoute,
   GuiaMadeirasSlugRoute: GuiaMadeirasSlugRoute,
