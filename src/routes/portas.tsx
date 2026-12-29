@@ -34,7 +34,7 @@ function Portas() {
   return <><Header /><main>
     <section className="pad doors-top">
       <div><div className="eyebrow">PORTAS</div><h1 className="serif doors-title">Portas de madeira sob medida <i>em Belém</i></h1></div>
-      <p className="doors-intro">A gente se importa com o lado de fora. Fazemos portas de giro, pivotantes e laqueadas na nossa fábrica, em Ananindeua.</p>
+      <p className="doors-intro">A gente se importa com o lado de fora. Fazemos portas de giro, pivotantes e laqueadas na nossa fábrica, em Ananindeua. Para ambientes internos, veja também as <Link to="/portas-de-mdf" style={{ textDecoration: "underline" }}>portas de MDF</Link>.</p>
     </section>
     {products.map(product => <section key={product.label} className="pad door-product">
       <div className="duo door-photo"><SiteImage src={`/images/${product.image}`} alt={product.alt} /></div>
