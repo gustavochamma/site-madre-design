@@ -21,13 +21,7 @@ function WaLink({
   children: string;
 }) {
   return (
-    <a
-      className={className}
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-cta={pos}
-    >
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer" data-cta={pos}>
       {children}
     </a>
   );
@@ -39,7 +33,7 @@ export const Route = createFileRoute("/lp-portas")({
       path: "/lp-portas",
       title: "Portas de madeira maciça sob medida em Belém | MADRE",
       description:
-        "Portas de madeira maciça sob medida em Belém e Região Metropolitana. Fábrica própria em Ananindeua. Peça seu orçamento pelo WhatsApp.",
+        "Portas de madeira maciça de alto padrão, sob medida. A partir de R$ 3 mil, instalada em Belém. Peça seu orçamento pelo WhatsApp.",
       noindex: true,
     }),
   component: LpPortas,
@@ -105,6 +99,10 @@ const passos: [string, string][] = [
 
 const faq: [string, string][] = [
   [
+    "Quanto custa uma porta?",
+    "As portas partem de R$ 3 mil, com instalação em Belém. O valor final depende da medida, da madeira e do acabamento, e vai no seu orçamento.",
+  ],
+  [
     "Qual é o prazo de entrega?",
     "O prazo padrão é de 90 dias, contados a partir da aprovação do orçamento.",
   ],
@@ -116,10 +114,7 @@ const faq: [string, string][] = [
     "Como funciona o orçamento?",
     "Você manda a medida ou a referência pelo WhatsApp, a gente indica madeira e acabamento e envia o orçamento para aprovação.",
   ],
-  [
-    "A madeira é seca antes da produção?",
-    "Sim. A madeira é seca em estufa antes de virar porta.",
-  ],
+  ["A madeira é seca antes da produção?", "Sim. A madeira é seca em estufa antes de virar porta."],
   ["As portas têm garantia?", "Sim. Cada proposta traz a garantia detalhada no contrato."],
 ];
 
@@ -143,7 +138,11 @@ function LpPortas() {
                 Portas de madeira maciça sob medida em Belém, <i>feitas para durar</i>
               </h1>
               <p className="arq-sub">
-                Fábrica própria em Ananindeua, com entrega em Belém e Região Metropolitana.
+                Portas de alto padrão, com acabamento premium e borracha de vedação. Fábrica própria
+                em Ananindeua.
+              </p>
+              <p className="arq-sub">
+                <strong>A partir de R$ 3 mil, instalada em Belém.</strong>
               </p>
               <div>
                 <WaLink pos="hero" className="btn light">
