@@ -43,7 +43,7 @@ const partes: [string, string[]][] = [
     "Com quem compartilhamos",
     [
       "Com os serviços que usamos para receber, guardar e responder aos pedidos.",
-      "Se você permitir cookies, com as ferramentas de medição usadas no site: Google, Meta, TikTok e Hotjar. Elas podem tratar dados fora do Brasil.",
+      "Se você permitir cookies, com as ferramentas de medição usadas no site: Google, Meta, TikTok e Contentsquare. Elas podem tratar dados fora do Brasil.",
     ],
   ],
   [
