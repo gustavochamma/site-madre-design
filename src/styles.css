@@ -483,3 +483,5 @@ a.btn.light:hover { color: #e08a72; border-bottom-color: #e08a72; }
 .privacidade h2 { font-size: 28px; margin-bottom: 10px; }
 .privacidade p { color: var(--color-corrido); margin-top: 8px; }
 .privacidade .cookies-rever { align-self: flex-start; }
+
+.duvidas { padding-top: 112px; }

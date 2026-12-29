@@ -34,6 +34,7 @@ export function Footer() {
               <Label>NAVEGAR</Label>
               <Link to="/" style={item}>Início</Link>
               <Link to="/portas" style={item}>Portas</Link>
+              <Link to="/mesas" style={item}>Mesas</Link>
               <Link to="/projetos" style={item}>Projetos</Link>
               <Link to="/a-madre" style={item}>A MADRE</Link>
               <Link to="/blog" style={item}>Blog</Link>

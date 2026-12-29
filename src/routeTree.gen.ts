@@ -14,6 +14,7 @@ import { Route as AMadreRouteImport } from './routes/a-madre'
 import { Route as ArquitetosRouteImport } from './routes/arquitetos'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as LpPortasRouteImport } from './routes/lp-portas'
+import { Route as MesasRouteImport } from './routes/mesas'
 import { Route as PortasRouteImport } from './routes/portas'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProjetosRouteImport } from './routes/projetos'
@@ -46,6 +47,11 @@ const ContatoRoute = ContatoRouteImport.update({
 const LpPortasRoute = LpPortasRouteImport.update({
   id: '/lp-portas',
   path: '/lp-portas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MesasRoute = MesasRouteImport.update({
+  id: '/mesas',
+  path: '/mesas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortasRoute = PortasRouteImport.update({
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/arquitetos': typeof ArquitetosRoute
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
+  '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/arquitetos': typeof ArquitetosRoute
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
+  '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/arquitetos': typeof ArquitetosRoute
   '/contato': typeof ContatoRoute
   '/lp-portas': typeof LpPortasRoute
+  '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/arquitetos'
     | '/contato'
     | '/lp-portas'
+    | '/mesas'
     | '/portas'
     | '/privacidade'
     | '/projetos'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/arquitetos'
     | '/contato'
     | '/lp-portas'
+    | '/mesas'
     | '/portas'
     | '/privacidade'
     | '/projetos'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/arquitetos'
     | '/contato'
     | '/lp-portas'
+    | '/mesas'
     | '/portas'
     | '/privacidade'
     | '/projetos'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   ArquitetosRoute: typeof ArquitetosRoute
   ContatoRoute: typeof ContatoRoute
   LpPortasRoute: typeof LpPortasRoute
+  MesasRoute: typeof MesasRoute
   PortasRoute: typeof PortasRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProjetosRoute: typeof ProjetosRoute
@@ -235,6 +248,13 @@ declare module '@tanstack/react-router' {
       path: '/lp-portas'
       fullPath: '/lp-portas'
       preLoaderRoute: typeof LpPortasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mesas': {
+      id: '/mesas'
+      path: '/mesas'
+      fullPath: '/mesas'
+      preLoaderRoute: typeof MesasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portas': {
@@ -302,6 +322,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArquitetosRoute: ArquitetosRoute,
   ContatoRoute: ContatoRoute,
   LpPortasRoute: LpPortasRoute,
+  MesasRoute: MesasRoute,
   PortasRoute: PortasRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ProjetosRoute: ProjetosRoute,

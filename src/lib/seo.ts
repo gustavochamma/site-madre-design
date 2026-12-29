@@ -48,7 +48,7 @@ export const businessJsonLd = {
   "@id": `${SITE}/#empresa`,
   name: "MADRE",
   legalName: "MADRE Indústria e Comércio Ltda.",
-  description: "Fábrica de portas e mesas sob medida em madeira maciça da Amazônia, em Ananindeua, Pará.",
+  description: "Fábrica de móveis e portas de madeira sob medida em Ananindeua, na Região Metropolitana de Belém, Pará.",
   url: `${SITE}/`,
   logo: `${SITE}/images/logo-madre-cobre-preto.png`,
   image: IMAGE,

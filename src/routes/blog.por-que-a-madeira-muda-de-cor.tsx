@@ -23,7 +23,7 @@ function WoodArticle() {
       <article>
         <section className="pad wood-article-head">
           <Link to="/blog" className="article-back">VOLTAR AO BLOG</Link>
-          <div className="article-meta">MADEIRA · [DATA] · [TEMPO DE LEITURA]</div>
+          <div className="article-meta">MADEIRA</div>
           <h1 className="serif">Por que a madeira muda de cor e de veio <i>de uma peça para outra</i></h1>
           <p>Toda madeira possui características naturais. Entenda o que esperar e por que isso é parte do valor da peça.</p>
         </section>
@@ -36,7 +36,7 @@ function WoodArticle() {
           <blockquote className="serif">A madeira é o manifesto da vida e nossos produtos, a valorização dessa expressão da natureza.</blockquote>
           <h2 className="serif">O que combinar antes de aprovar</h2>
           <p>Por isso o acabamento é sempre aprovado em amostra. [PARÁGRAFO: como funciona a aprovação de amostra e o que o cliente deve observar]</p>
-          <div className="article-signature">Por [AUTOR] · MADRE</div>
+          <div className="article-signature">Por MADRE</div>
         </section>
       </article>
       <section className="pad continue-reading"><div className="eyebrow">CONTINUE LENDO</div></section>
