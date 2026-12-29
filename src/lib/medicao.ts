@@ -78,12 +78,22 @@ export function aplicarEscolha(e: Escolha, id = GTM_ID) {
 
 // Só nome do evento e dados da página. Nunca nome, telefone, e-mail ou texto do pedido.
 export function registrar(
-  evento: "whatsapp_click" | "pedido_enviado" | "cadastro_arquiteto",
+  evento: "whatsapp_click" | "pedido_enviado" | "cadastro_arquiteto" | "troca_de_pagina",
   dados: Record<string, string> = {},
 ) {
   if (!permitido) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: evento, pagina: window.location.pathname, ...dados });
+}
+
+// O site troca de página sem recarregar, e as ferramentas só contam a primeira sozinhas.
+export function criarContadorDePaginas(inicial: string) {
+  let atual = inicial;
+  return (caminho: string) => {
+    if (caminho === atual) return;
+    atual = caminho;
+    registrar("troca_de_pagina");
+  };
 }
 
 // Observa os links do WhatsApp sem mudar o endereço nem o comportamento deles.

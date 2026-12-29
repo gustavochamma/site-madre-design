@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { businessJsonLd } from "../lib/seo";
 import { AvisoCookies } from "../components/site/AvisoCookies";
+import { criarContadorDePaginas } from "../lib/medicao";
 
 function NotFoundComponent() {
   return (
@@ -116,6 +117,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    const contar = criarContadorDePaginas(window.location.pathname);
+    return router.subscribe("onRendered", () => contar(window.location.pathname));
+  }, [router]);
 
   return (
     <QueryClientProvider client={queryClient}>

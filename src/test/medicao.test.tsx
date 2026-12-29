@@ -7,7 +7,13 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 import { AvisoCookies } from "@/components/site/AvisoCookies";
-import { aplicarEscolha, lerEscolha, registrar, reiniciarParaTeste } from "@/lib/medicao";
+import {
+  aplicarEscolha,
+  criarContadorDePaginas,
+  lerEscolha,
+  registrar,
+  reiniciarParaTeste,
+} from "@/lib/medicao";
 
 const ID = "GTM-TESTE12";
 const scripts = () => document.querySelectorAll('script[src*="googletagmanager"]').length;
@@ -55,6 +61,20 @@ describe("medição e consentimento", () => {
       "update",
       { ad_storage: "granted", analytics_storage: "granted" },
     ]);
+  });
+  it("conta cada troca de página uma vez, e só com permissão", () => {
+    const contar = criarContadorDePaginas("/");
+    const trocas = () =>
+      (window.dataLayer ?? []).filter((x) => (x as { event?: string }).event === "troca_de_pagina")
+        .length;
+    contar("/portas");
+    expect(trocas()).toBe(0);
+    aplicarEscolha({ estatisticas: true, anuncios: false }, ID);
+    contar("/portas");
+    contar("/contato");
+    contar("/contato");
+    contar("/");
+    expect(trocas()).toBe(2);
   });
   it("respeita a escolha só de estatísticas", () => {
     render(<AvisoCookies id={ID} />);
