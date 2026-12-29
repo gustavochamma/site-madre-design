@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Duvidas } from "@/components/site/Duvidas";
 import { Footer } from "@/components/site/Footer";
@@ -17,6 +17,8 @@ export const Route = createFileRoute("/mesas")({
     }),
   component: Mesas,
 });
+
+const WA = `https://wa.me/5591920046503?text=${encodeURIComponent("Olá! Quero um orçamento de mesa de madeira maciça sob medida.")}`;
 
 type Mesa = {
   image: string;
@@ -110,7 +112,16 @@ function Mesas() {
             </h1>
           </div>
           <p className="doors-intro">
-            Mesas de jantar, orgânicas e de centro, feitas na nossa fábrica para Belém e região.
+            Mesas de jantar, orgânicas e de centro, feitas na nossa fábrica para Belém e região.{" "}
+            <a
+              href={WA}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cta="hero"
+              style={{ textDecoration: "underline" }}
+            >
+              Pedir orçamento pelo WhatsApp
+            </a>
           </p>
         </section>
         {mesas.map((mesa) => (
@@ -133,9 +144,15 @@ function Mesas() {
                   ))}
                 </dl>
               </div>
-              <Link className="btn" to="/contato">
+              <a
+                className="btn"
+                href={WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cta="mesas"
+              >
                 PEDIR ORÇAMENTO
-              </Link>
+              </a>
             </div>
           </section>
         ))}

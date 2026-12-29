@@ -39,7 +39,7 @@ export const Route = createFileRoute("/lp-portas")({
       path: "/lp-portas",
       title: "Portas de madeira maciça sob medida em Belém | MADRE",
       description:
-        "Portas de madeira maciça sob medida em Belém e Região Metropolitana. Fábrica própria em Ananindeua, madeira FSC e Legal Source. Peça seu orçamento pelo WhatsApp.",
+        "Portas de madeira maciça sob medida em Belém e Região Metropolitana. Fábrica própria em Ananindeua. Peça seu orçamento pelo WhatsApp.",
       noindex: true,
     }),
   component: LpPortas,
@@ -117,8 +117,8 @@ const faq: [string, string][] = [
     "Você manda a medida ou a referência pelo WhatsApp, a gente indica madeira e acabamento e envia o orçamento para aprovação.",
   ],
   [
-    "A madeira tem origem legal?",
-    "Sim. A madeira é certificada FSC e Legal Source e seca em estufa antes da produção.",
+    "A madeira é seca antes da produção?",
+    "Sim. A madeira é seca em estufa antes de virar porta.",
   ],
   ["As portas têm garantia?", "Sim. Cada proposta traz a garantia detalhada no contrato."],
 ];
@@ -161,8 +161,8 @@ function LpPortas() {
               <span>DE ÁREA CONSTRUÍDA</span>
             </div>
             <div>
-              <div className="serif">FSC</div>
-              <span>E LEGAL SOURCE</span>
+              <div className="serif">BELÉM</div>
+              <span>COM INSTALAÇÃO INCLUSA</span>
             </div>
             <div>
               <div className="serif">90 DIAS</div>
