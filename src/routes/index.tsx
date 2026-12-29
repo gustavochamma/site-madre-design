@@ -70,7 +70,7 @@ function Index() {
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
           <div style={eyebrow}>O QUE FAZEMOS</div>
           <h2 className="serif" style={{ ...h2, maxWidth: 900 }}>Sob medida, <i style={cobre}>encaixando no seu projeto</i></h2>
-          <p style={{ color: "#555555", maxWidth: 640 }}>Somos uma fábrica de móveis e portas de madeira em Ananindeua, na Região Metropolitana de Belém. Fazemos portas, mesas, cadeiras, armários e marcenaria de projeto, em madeira maciça e em MDF.</p>
+          <p style={{ color: "#555555", maxWidth: 640 }}>Somos uma fábrica de móveis e portas de madeira em Ananindeua, na Região Metropolitana de Belém. Fazemos portas, mesas, cadeiras, armários e marcenaria de projeto, em madeira maciça e em MDF. Também fazemos <Link to="/restauracao-e-laqueamento" style={{ textDecoration: "underline" }}>restauração e laqueamento</Link>.</p>
         </div>
         <div>
           {servicos.map((s, i) => (

@@ -16,8 +16,10 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as LpPortasRouteImport } from './routes/lp-portas'
 import { Route as MesasRouteImport } from './routes/mesas'
 import { Route as PortasRouteImport } from './routes/portas'
+import { Route as PortasDeMdfRouteImport } from './routes/portas-de-mdf'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as RestauracaoELaqueamentoRouteImport } from './routes/restauracao-e-laqueamento'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogPorQueAMadeiraMudaDeCorRouteImport } from './routes/blog.por-que-a-madeira-muda-de-cor'
 import { Route as GuiaMadeirasIndexRouteImport } from './routes/guia-madeiras.index'
@@ -59,6 +61,11 @@ const PortasRoute = PortasRouteImport.update({
   path: '/portas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortasDeMdfRoute = PortasDeMdfRouteImport.update({
+  id: '/portas-de-mdf',
+  path: '/portas-de-mdf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -67,6 +74,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
 const ProjetosRoute = ProjetosRouteImport.update({
   id: '/projetos',
   path: '/projetos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestauracaoELaqueamentoRoute = RestauracaoELaqueamentoRouteImport.update({
+  id: '/restauracao-e-laqueamento',
+  path: '/restauracao-e-laqueamento',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -104,8 +116,10 @@ export interface FileRoutesByFullPath {
   '/lp-portas': typeof LpPortasRoute
   '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
+  '/portas-de-mdf': typeof PortasDeMdfRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
+  '/restauracao-e-laqueamento': typeof RestauracaoELaqueamentoRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
   '/guia-madeiras/caderno': typeof GuiaMadeirasCadernoRoute
@@ -120,8 +134,10 @@ export interface FileRoutesByTo {
   '/lp-portas': typeof LpPortasRoute
   '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
+  '/portas-de-mdf': typeof PortasDeMdfRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
+  '/restauracao-e-laqueamento': typeof RestauracaoELaqueamentoRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
   '/guia-madeiras/caderno': typeof GuiaMadeirasCadernoRoute
@@ -137,8 +153,10 @@ export interface FileRoutesById {
   '/lp-portas': typeof LpPortasRoute
   '/mesas': typeof MesasRoute
   '/portas': typeof PortasRoute
+  '/portas-de-mdf': typeof PortasDeMdfRoute
   '/privacidade': typeof PrivacidadeRoute
   '/projetos': typeof ProjetosRoute
+  '/restauracao-e-laqueamento': typeof RestauracaoELaqueamentoRoute
   '/blog/por-que-a-madeira-muda-de-cor': typeof BlogPorQueAMadeiraMudaDeCorRoute
   '/guia-madeiras/$slug': typeof GuiaMadeirasSlugRoute
   '/guia-madeiras/caderno': typeof GuiaMadeirasCadernoRoute
@@ -155,8 +173,10 @@ export interface FileRouteTypes {
     | '/lp-portas'
     | '/mesas'
     | '/portas'
+    | '/portas-de-mdf'
     | '/privacidade'
     | '/projetos'
+    | '/restauracao-e-laqueamento'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
     | '/guia-madeiras/caderno'
@@ -171,8 +191,10 @@ export interface FileRouteTypes {
     | '/lp-portas'
     | '/mesas'
     | '/portas'
+    | '/portas-de-mdf'
     | '/privacidade'
     | '/projetos'
+    | '/restauracao-e-laqueamento'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
     | '/guia-madeiras/caderno'
@@ -187,8 +209,10 @@ export interface FileRouteTypes {
     | '/lp-portas'
     | '/mesas'
     | '/portas'
+    | '/portas-de-mdf'
     | '/privacidade'
     | '/projetos'
+    | '/restauracao-e-laqueamento'
     | '/blog/por-que-a-madeira-muda-de-cor'
     | '/guia-madeiras/$slug'
     | '/guia-madeiras/caderno'
@@ -204,8 +228,10 @@ export interface RootRouteChildren {
   LpPortasRoute: typeof LpPortasRoute
   MesasRoute: typeof MesasRoute
   PortasRoute: typeof PortasRoute
+  PortasDeMdfRoute: typeof PortasDeMdfRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ProjetosRoute: typeof ProjetosRoute
+  RestauracaoELaqueamentoRoute: typeof RestauracaoELaqueamentoRoute
   BlogPorQueAMadeiraMudaDeCorRoute: typeof BlogPorQueAMadeiraMudaDeCorRoute
   GuiaMadeirasSlugRoute: typeof GuiaMadeirasSlugRoute
   GuiaMadeirasCadernoRoute: typeof GuiaMadeirasCadernoRoute
@@ -264,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portas-de-mdf': {
+      id: '/portas-de-mdf'
+      path: '/portas-de-mdf'
+      fullPath: '/portas-de-mdf'
+      preLoaderRoute: typeof PortasDeMdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -276,6 +309,13 @@ declare module '@tanstack/react-router' {
       path: '/projetos'
       fullPath: '/projetos'
       preLoaderRoute: typeof ProjetosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restauracao-e-laqueamento': {
+      id: '/restauracao-e-laqueamento'
+      path: '/restauracao-e-laqueamento'
+      fullPath: '/restauracao-e-laqueamento'
+      preLoaderRoute: typeof RestauracaoELaqueamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -324,8 +364,10 @@ const rootRouteChildren: RootRouteChildren = {
   LpPortasRoute: LpPortasRoute,
   MesasRoute: MesasRoute,
   PortasRoute: PortasRoute,
+  PortasDeMdfRoute: PortasDeMdfRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ProjetosRoute: ProjetosRoute,
+  RestauracaoELaqueamentoRoute: RestauracaoELaqueamentoRoute,
   BlogPorQueAMadeiraMudaDeCorRoute: BlogPorQueAMadeiraMudaDeCorRoute,
   GuiaMadeirasSlugRoute: GuiaMadeirasSlugRoute,
   GuiaMadeirasCadernoRoute: GuiaMadeirasCadernoRoute,
